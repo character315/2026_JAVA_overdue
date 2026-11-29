@@ -51,9 +51,18 @@ public class PetView extends JFrame {
 
     void updateAnimation(PetState state) {
         switch (state) {
-            case IDLE: dogLabel.setIcon(jumpIcon); break;
-            case DANCE: dogLabel.setIcon(danceIcon); break;
-            case SLEEP: dogLabel.setIcon(sleepIcon); break;
+            case IDLE:
+                dogLabel.setIcon(jumpIcon);
+                break;
+            case DANCE:
+                dogLabel.setIcon(danceIcon);
+                break;
+            case SLEEP:
+                dogLabel.setIcon(sleepIcon);
+                break;
+            case TEMP_DANCE:
+                dogLabel.setIcon(danceIcon);
+                break;
         }
     }
 

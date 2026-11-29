@@ -16,7 +16,12 @@ public class PetController {
         this.model = model;
         this.view = view;
 
-        danceTimer = new Timer(3000, e -> showIdle());
+        danceTimer = new Timer(3000, e -> {
+            if (model.getState() == PetState.TEMP_DANCE) {
+                showIdle();
+            }
+        });
+        
         danceTimer.setRepeats(false);
         idleTimer = new Timer(60000, e -> {
             if (model.getState() == PetState.IDLE) {
@@ -29,15 +34,17 @@ public class PetController {
                              this::showSleep, this::close);
 
         view.getDogLabel().addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (!SwingUtilities.isLeftMouseButton(e)) return;
-                if (model.getState() == PetState.SLEEP) {
-                    showIdle();
-                } else {
-                    playDance();
-                }
-            }
+        	@Override
+        	public void mouseClicked(MouseEvent e) {
+        	    if (!SwingUtilities.isLeftMouseButton(e)) {
+        	        return;
+        	    }
+
+        	    if (model.getState() != PetState.DANCE) {
+        	        playDance();
+        	    }
+        	}
+            
         });
 
         PetMovementHandler movement = new PetMovementHandler(view, this::resetIdleTimer);
@@ -47,8 +54,25 @@ public class PetController {
     }
 
     private void changeState(PetState state) {
+        danceTimer.stop();
+        idleTimer.stop();
+
         model.setState(state);
         view.updateAnimation(state);
+
+        switch (state) {
+            case IDLE:
+                idleTimer.restart();
+                break;
+
+            case TEMP_DANCE:
+                danceTimer.restart();
+                break;
+
+            case DANCE:
+            case SLEEP:
+                break;
+        }
     }
 
     private void resetIdleTimer() {
@@ -70,37 +94,21 @@ public class PetController {
     }
 
     public void showIdle() {
-        runOnEdt(() -> {
-            danceTimer.stop();
-            changeState(PetState.IDLE);
-            idleTimer.restart();
-        });
+        runOnEdt(() -> changeState(PetState.IDLE));
     }
 
     public void showDance() {
-        runOnEdt(() -> {
-            danceTimer.stop();
-            idleTimer.stop();
-            changeState(PetState.DANCE);
-        });
+        runOnEdt(() -> changeState(PetState.DANCE));
     }
 
     public void showSleep() {
-        runOnEdt(() -> {
-            danceTimer.stop();
-            idleTimer.stop();
-            changeState(PetState.SLEEP);
-        });
+        runOnEdt(() -> changeState(PetState.SLEEP));
     }
 
     public void playDance() {
-        runOnEdt(() -> {
-            idleTimer.stop();
-            changeState(PetState.DANCE);
-            danceTimer.restart();
-        });
+        runOnEdt(() -> changeState(PetState.TEMP_DANCE));
     }
-
+    
     public void close() {
         runOnEdt(() -> {
             closed = true;

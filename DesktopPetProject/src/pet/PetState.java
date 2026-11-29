@@ -1,5 +1,8 @@
 package pet;
 
 public enum PetState {
-    IDLE, DANCE, SLEEP
+    IDLE,
+    TEMP_DANCE,
+    DANCE,
+    SLEEP
 }
