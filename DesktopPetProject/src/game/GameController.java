@@ -2,6 +2,7 @@ package game;
 
 import javax.swing.*;
 import java.awt.event.*;
+import Pomodoro.DatabaseManager;
 
 public class GameController {
 
@@ -76,8 +77,5 @@ public class GameController {
     // 게임 창이 닫힐 때 호출: 타이머 정지 및 리스너 제거
     public void dispose() {
         stop();
-        for (ActionListener l : timer.getActionListeners()) {
-            timer.removeActionListener(l);
-        }
     }
 }
