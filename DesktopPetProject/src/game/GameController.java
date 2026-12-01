@@ -71,6 +71,13 @@ public class GameController {
     public void stop() {
         if (timer != null && timer.isRunning()) {
             timer.stop();
+        }
     }
-}
+    // 게임 창이 닫힐 때 호출: 타이머 정지 및 리스너 제거
+    public void dispose() {
+        stop();
+        for (ActionListener l : timer.getActionListeners()) {
+            timer.removeActionListener(l);
+        }
+    }
 }
