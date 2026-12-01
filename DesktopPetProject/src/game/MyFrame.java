@@ -44,8 +44,12 @@ public class MyFrame extends JFrame {
         controller.start();
 
     }
+    public static void open() {
+    SwingUtilities.invokeLater(() -> {
+        new MyFrame().setVisible(true);
+        });
+    }
 
-    // 程序入口
     // 프로그램 시작점
     public static void main(String[] args) {
 
