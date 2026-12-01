@@ -49,13 +49,14 @@ public class GameController {
     // 开始游戏
     // 게임 시작
     public void start() {
+    if (timer != null && !timer.isRunning()) {
         timer.start();
-        panel.requestFocusInWindow();
+        }
     }
-
     // 停止游戏
     // 게임 정지
     public void stop() {
-        timer.stop();
+        if (timer != null && timer.isRunning()) {
+            timer.stop();
+        }
     }
-}
