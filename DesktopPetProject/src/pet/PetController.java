@@ -7,6 +7,7 @@ import javax.swing.Timer;
 import Pomodoro.TimerFrame;
 import Pomodoro.PomodoroTimer;
 import Pomodoro.TimerListener;
+import game.MyFrame;
 
 public class PetController {
     private final PetModel model;
@@ -72,6 +73,7 @@ public class PetController {
         view.bindMenuActions(this::showIdle, this::showDance,
                              this::showSleep, this::close);
         view.bindTimerAction(TimerFrame::open);
+        view.bindGameAction(MyFrame::open);
 
         view.getDogLabel().addMouseListener(new MouseAdapter() {
         	@Override
