@@ -1,6 +1,8 @@
 package game;
 
 import javax.swing.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class MyFrame extends JFrame {
 
@@ -37,6 +39,13 @@ public class MyFrame extends JFrame {
         // 显示游戏画面
         // 게임 화면 표시
         add(panel);
+        // 창을 닫을 때 게임 타이머와 음악 정지
+        addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosing(WindowEvent e) {
+        controller.stop();
+        }
+    });
         setVisible(true);
 
         // 启动游戏
@@ -45,9 +54,7 @@ public class MyFrame extends JFrame {
 
     }
     public static void open() {
-    SwingUtilities.invokeLater(() -> {
-        new MyFrame().setVisible(true);
-        });
+    SwingUtilities.invokeLater(() -> new MyFrame());
     }
 
     // 프로그램 시작점
