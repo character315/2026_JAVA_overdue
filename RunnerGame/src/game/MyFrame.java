@@ -37,15 +37,24 @@ public class MyFrame extends JFrame {
         // 显示游戏画面
         // 게임 화면 표시
         add(panel);
+        
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                controller.stop();
+            }
+        });
         setVisible(true);
-
-        // 启动游戏
+        
         // 게임 시작
         controller.start();
 
     }
-
-    // 程序入口
+    
+    public static void open() {
+        SwingUtilities.invokeLater(() -> new MyFrame());
+    }
+    
     // 프로그램 시작점
     public static void main(String[] args) {
 
