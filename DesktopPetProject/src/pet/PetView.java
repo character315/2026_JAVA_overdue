@@ -20,6 +20,7 @@ public class PetView extends JFrame {
     private final JMenuItem idleItem = new JMenuItem("기본");
     private final JMenuItem danceItem = new JMenuItem("댄스");
     private final JMenuItem sleepItem = new JMenuItem("휴식");
+    private final JMenuItem timerItem = new JMenuItem("뽀모도로 타이머");
     private final JMenuItem exitItem = new JMenuItem("종료");
 
     public PetView() {
@@ -36,6 +37,7 @@ public class PetView extends JFrame {
         menu.add(idleItem);
         menu.add(danceItem);
         menu.add(sleepItem);
+        menu.add(timerItem); 
         menu.addSeparator();
         menu.add(exitItem);
         dogLabel.setComponentPopupMenu(menu);
@@ -69,6 +71,10 @@ public class PetView extends JFrame {
     JLabel getDogLabel() {
         return dogLabel;
     }
+
+    void bindTimerAction(Runnable openTimer) {
+    timerItem.addActionListener(e -> openTimer.run());
+}
 
     void bindMenuActions(Runnable idle, Runnable dance,
                          Runnable sleep, Runnable close) {
