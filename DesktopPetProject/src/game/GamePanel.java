@@ -3,8 +3,11 @@ package game;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.net.URL;
+
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+
 
 public class GamePanel extends JPanel {
 
@@ -20,22 +23,19 @@ public class GamePanel extends JPanel {
 
         this.manager = manager;
 
-        // 加载背景图片
-        // 배경 이미지 불러오기
-        bg = new ImageIcon("/images/bg2.png").getImage();
+        bg = loadImage("/images/bg2.png");
+        dog = loadImage("/images/walk_01.gif");
+        obstacle = loadImage("/images/grass.png");
+        coin = loadImage("/images/coin_01.png");
 
-        // 加载角色动画
-        // 캐릭터 애니메이션 불러오기
-        dog = new ImageIcon("/images/walk_01.gif").getImage();
-
-        // 加载障碍物图片
-        // 장애물 이미지 불러오기
-        obstacle = new ImageIcon("/images/grass.png").getImage();
-
-        // 加载金币图片
-        // 코인 이미지 불러오기
-        coin = new ImageIcon("/images/coin_01.png").getImage();
-
+    }
+    
+    private Image loadImage(String path) {
+        URL url = GamePanel.class.getResource(path);
+        if (url == null) {
+            throw new IllegalStateException("Missing image: " + path);
+        }
+        return new ImageIcon(url).getImage();
     }
 
     // 绘制游戏画面
