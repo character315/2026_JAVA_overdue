@@ -8,6 +8,7 @@ public class GameController {
     private GameManager manager;
     private GamePanel panel;
     private Timer timer;
+    private boolean scoreSaved = false; 
 
     public GameController(GameManager manager, GamePanel panel) {
 
@@ -39,6 +40,16 @@ public class GameController {
             if (manager.isGameOver()) {
                 timer.stop();
              // 게임 점수 저장
+                if (!scoreSaved) {
+                    int score = manager.getScore();
+
+                    boolean saved = DatabaseManager.saveGameScore(score);
+
+                    if (saved) {
+                        scoreSaved = true;
+                        System.out.println("성적:" + score);
+                    } 
+                }
             }
 
             panel.repaint();
