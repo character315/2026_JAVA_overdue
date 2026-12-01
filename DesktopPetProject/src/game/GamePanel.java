@@ -22,19 +22,19 @@ public class GamePanel extends JPanel {
 
         // 加载背景图片
         // 배경 이미지 불러오기
-        bg = new ImageIcon("src/images/bg2.png").getImage();
+        bg = new ImageIcon("/images/bg2.png").getImage();
 
         // 加载角色动画
         // 캐릭터 애니메이션 불러오기
-        dog = new ImageIcon("src/images/walk_01.gif").getImage();
+        dog = new ImageIcon("/images/walk_01.gif").getImage();
 
         // 加载障碍物图片
         // 장애물 이미지 불러오기
-        obstacle = new ImageIcon("src/images/grass.png").getImage();
+        obstacle = new ImageIcon("/images/grass.png").getImage();
 
         // 加载金币图片
         // 코인 이미지 불러오기
-        coin = new ImageIcon("src/images/coin_01.png").getImage();
+        coin = new ImageIcon("/images/coin_01.png").getImage();
 
     }
 
