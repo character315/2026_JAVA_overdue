@@ -5,6 +5,8 @@ import java.awt.event.MouseEvent;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import Pomodoro.TimerFrame;
+import Pomodoro.PomodoroTimer;
+import Pomodoro.TimerListener;
 
 public class PetController {
     private final PetModel model;
@@ -12,6 +14,42 @@ public class PetController {
     private final Timer danceTimer;
     private final Timer idleTimer;
     private boolean closed;
+
+
+    private final TimerListener timerListener = new TimerListener() {
+
+    @Override
+    public void onTimeChanged(int remainingSeconds) {
+    }
+
+    @Override
+    public void onStateChanged(PomodoroTimer.State state) {
+        switch (state) {
+            case IDLE:
+            case FOCUS:
+                showIdle();
+                break;
+
+            case BREAK:
+                showSleep();
+                break;
+
+            case PAUSED:
+                break;
+        }
+    }
+
+    @Override
+    public void onFocusFinished() {
+    }
+
+    @Override
+    public void onBreakFinished() {
+    }
+};
+
+
+    
 
     PetController(PetModel model, PetView view) {
         this.model = model;
@@ -53,6 +91,7 @@ public class PetController {
         view.getDogLabel().addMouseListener(movement);
         view.getDogLabel().addMouseMotionListener(movement);
         showIdle();
+        PomodoroTimer.addTimerListener(timerListener);
     }
 
     private void changeState(PetState state) {
@@ -110,13 +149,14 @@ public class PetController {
     public void playDance() {
         runOnEdt(() -> changeState(PetState.TEMP_DANCE));
     }
-    
+
     public void close() {
-        runOnEdt(() -> {
-            closed = true;
-            danceTimer.stop();
-            idleTimer.stop();
-            view.dispose();
-        });
-    }
+    runOnEdt(() -> {
+        closed = true;
+        PomodoroTimer.removeTimerListener(timerListener);
+        danceTimer.stop();
+        idleTimer.stop();
+        view.dispose();
+    });
+}
 }
