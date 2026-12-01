@@ -4,6 +4,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import Pomodoro.TimerFrame;
 
 public class PetController {
     private final PetModel model;
@@ -32,6 +33,7 @@ public class PetController {
 
         view.bindMenuActions(this::showIdle, this::showDance,
                              this::showSleep, this::close);
+        view.bindTimerAction(TimerFrame::open);
 
         view.getDogLabel().addMouseListener(new MouseAdapter() {
         	@Override
