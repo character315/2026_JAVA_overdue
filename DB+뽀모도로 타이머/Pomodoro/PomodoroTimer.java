@@ -185,8 +185,8 @@ public class PomodoroTimer {
         new Thread(() -> {
             if (!DatabaseManager.saveFocusSession(duration)) {
                 showAlert("집중 기록을 저장하지 못했습니다.");
-                 System.out.println("집중 횟수: " + DatabaseManager.getFocusCount());
             }
+             System.out.println("집중 횟수: " + DatabaseManager.getFocusCount());
         }, "focus-record-save").start();
     }
 
