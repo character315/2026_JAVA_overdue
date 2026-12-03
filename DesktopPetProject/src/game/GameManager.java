@@ -31,7 +31,7 @@ public class GameManager {
         bgX -= 4;
 
         if (bgX <= -900) {
-            bgX += 900;
+            bgX = 0;
         }
 
         // 更新障碍物
